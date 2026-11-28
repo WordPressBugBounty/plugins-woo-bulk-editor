@@ -3,13 +3,13 @@ Contributors: RealMag777
 Donate link: https://bulk-editor.com/downloads
 Tags: woocommerce, bulk edit, product editor, bulk delete, mcp
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.6
+Stable tag: 1.2.6.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 WC requires at least: 6.0
-WC tested up to: 11.2
+WC tested up to: 11.3
 
 
 BEAR - WooCommerce Bulk Editor Professional. Bulk edit prices, stock, SKU, attributes. Bulk delete, export CSV. AI assistants manage your shop via MCP.

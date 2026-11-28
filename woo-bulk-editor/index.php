@@ -4,16 +4,16 @@
 	Plugin URI: https://bulk-editor.com/
 	Description: Tools for managing and bulk editing <strong>WooCommerce Products</strong> data in a reliable and flexible way! Be a professional in managing your e-shop’s data!
 	Requires at least: 6.0
-	Tested up to: 7.1
+	Tested up to: 7.2
 	Author: realmag777
 	Author URI: https://pluginus.net/
-	Version: 1.2.6
+	Version: 1.2.6.1
 	Requires PHP: 7.4
 	Tags: woocommerce, woocommerce bulk edit, bulk edit, bulk, products editor
 	Text Domain: woo-bulk-editor
 	Domain Path: /languages
 	WC requires at least: 6.0
-	WC tested up to: 11.2
+	WC tested up to: 11.3
 	Forum URI: https://pluginus.net/support/forum/woobe-woocommerce-bulk-editor-professional/
 	Requires Plugins: woocommerce
 	License: GPL-2.0-or-later
@@ -64,7 +64,7 @@ define( 'WOOBE_LINK', plugin_dir_url( __FILE__ ) );
 define( 'WOOBE_ASSETS_LINK', WOOBE_LINK . 'assets/' );
 define( 'WOOBE_DATA_PATH', WOOBE_PATH . 'data/' );
 define( 'WOOBE_PLUGIN_NAME', plugin_basename( __FILE__ ) );
-define( 'WOOBE_VERSION', '1.2.6' );
+define( 'WOOBE_VERSION', '1.2.6.1' );
 // define('WOOBE_VERSION', uniqid('woobe-'));//dev
 define( 'WOOBE_MIN_WOOCOMMERCE_VERSION', '6.0' );
 

@@ -80,8 +80,50 @@ global $WOOBE;
 			
 			
 <?php
-// Upsell notice for the free line only. Hidden in every premium build.
-if ( $WOOBE->show_notes ) :
+// Black Friday to New Year campaign of the free line: up to Dec 31, 2026 (site time) the banner
+// takes the place of the discount notice below; from Jan 1, 2027 the notice is back.
+$woobe_bf2026 = $WOOBE->show_notes && wp_date( 'Ymd' ) <= '20261231';
+if ( $woobe_bf2026 ) :
+	?>
+	<div id="woobe-bf2026-banner" style="display:none;margin:0 0 18px 0;padding:16px 44px 16px 18px;position:relative;border:1px solid #d7ddf0;border-left:4px solid #2f55d4;border-radius:4px;background:#f6f8fe;">
+		<a href="https://bulk-editor.com/downloads?utm_source=plugin&amp;utm_medium=free_notice&amp;utm_campaign=bf2026&amp;coupon=BF2026" target="_blank" rel="noopener" style="display:block;max-width:760px;">
+			<img src="<?php echo esc_url( WOOBE_ASSETS_LINK . 'images/bear-bf2026.webp' ); ?>" width="760" height="398" alt="BEAR Bulk Editor for WooCommerce: Black Friday, Cyber Monday, Christmas and New Year, 50% off the first payment of annual and lifetime plans, code BF2026, Nov 27 - Dec 31, 2026" style="display:block;width:100%;height:auto;border-radius:4px;">
+		</a>
+		<a href="#" id="woobe-bf2026-close" title="Hide permanently" style="position:absolute;top:10px;right:12px;text-decoration:none;color:#8a8f98;font-size:16px;line-height:1;">&times;</a>
+	</div>
+	<script>
+		( function () {
+			var key = 'woobe_bf2026_banner_hidden'; // its own key: closing the banner does not hide the discount notice of January
+			var box = document.getElementById( 'woobe-bf2026-banner' );
+			if ( ! box ) {
+				return;
+			}
+			var hidden = false;
+			try {
+				hidden = window.localStorage.getItem( key ) === '1';
+			} catch ( e ) {
+				hidden = document.cookie.indexOf( key + '=1' ) !== -1;
+			}
+			if ( ! hidden ) {
+				box.style.display = 'block'; // reveal only when not dismissed, avoids a flash
+			}
+			document.getElementById( 'woobe-bf2026-close' ).addEventListener( 'click', function ( ev ) {
+				ev.preventDefault();
+				if ( ! window.confirm( 'Hide this message permanently? It will not be shown again in this browser.' ) ) {
+					return;
+				}
+				try {
+					window.localStorage.setItem( key, '1' );
+				} catch ( e ) {}
+				document.cookie = key + '=1; path=/; max-age=34560000; SameSite=Lax';
+				box.style.display = 'none';
+			} );
+		} )();
+	</script>
+<?php endif; ?>
+<?php
+// Upsell notice for the free line only. Hidden in every premium build, and while the banner above runs.
+if ( $WOOBE->show_notes && ! $woobe_bf2026 ) :
 	?>
 	<div id="woobe-mig-notice" style="display:none;margin:0 0 18px 0;padding:16px 44px 16px 18px;position:relative;border:1px solid #d7ddf0;border-left:4px solid #2f55d4;border-radius:4px;background:#f6f8fe;font-size:13px;line-height:1.6;color:#23282d;">
 		<div style="font-size:15px;font-weight:700;margin-bottom:6px;">Hitting the limits of the free version?</div>
