@@ -33,6 +33,8 @@ final class WOOBE_SETTINGS {
 	public $mcp_users = array(); // user ids granted personal MCP access, see ext/mcp/access.php
 	private $global_option_keys         = array( 'vendor_roles', 'storage_type', 'mcp_key', 'mcp_enabled', 'mcp_2fa', 'mcp_users' );	public $current_user_role           = 'administrator';
 	public $options_key_global          = '';
+	// the only option keys that stored data may set on this object
+	private $allowed_option_keys = array();
 	public $autocomplet_txt_search      = 0;
 
 	public function __construct() {
@@ -48,6 +50,7 @@ final class WOOBE_SETTINGS {
 		}
 
 		$this->current_user_role = $role[0] ?? '';
+		$this->allowed_option_keys = $this->get_allowed_option_keys();
 		$this->init_fields();
 
 		// ***
@@ -74,7 +77,7 @@ final class WOOBE_SETTINGS {
 		if ( ! empty( $options ) ) {
 			if ( ! empty( $options['options'] ) and is_array( $options['options'] ) ) {
 				foreach ( $options['options'] as $key => $v ) {
-					if ( ! is_null( $v ) ) {
+					if ( ! is_null( $v ) && in_array( $key, $this->allowed_option_keys, true ) ) {
 						$this->$key = $v;
 					}
 				}
@@ -91,6 +94,16 @@ final class WOOBE_SETTINGS {
 		}
 		
 		$this->per_page = intval( apply_filters( 'woobe_set_per_page_value', $this->per_page ) );
+	}
+	
+	/**
+	 * The only keys stored settings may set on this object: the settings the
+	 * form renders (data/settings.php) plus the shop-wide ones. Never taken
+	 * from the stored row itself, that row is what an attacker controls.
+	 */
+	private function get_allowed_option_keys() {
+		$keys = array_keys( woobe_get_total_settings( array( 'default_sort_by' => array() ) ) );
+		return array_values( array_unique( array_merge( $keys, $this->global_option_keys ) ) );
 	}
 
 	public function get_options() {
@@ -142,6 +155,12 @@ final class WOOBE_SETTINGS {
 			$posted_global = array();
 
 			foreach ( $options['options'] as $key => $val ) {
+				// anything that is not a known setting is dropped, never stored
+				if ( ! in_array( $key, $this->allowed_option_keys, true ) ) {
+					unset( $options['options'][ $key ] );
+					continue;
+				}
+				
 				if ( in_array( $key, $this->global_option_keys ) ) {
 					$posted_global[ $key ] = $val;
 					unset( $options['options'][ $key ] );

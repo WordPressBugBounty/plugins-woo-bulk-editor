@@ -5,7 +5,7 @@ Tags: woocommerce, bulk edit, product editor, bulk delete, mcp
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.6.1
+Stable tag: 1.2.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 WC requires at least: 6.0
@@ -183,6 +183,9 @@ R: You can report security bugs through the Patchstack Vulnerability Disclosure 
 
 
 == Changelog ==
+
+= 1.2.7 =
+* Security fix. Thanks to kta1kri https://github.com/kta1kri for the responsible disclosure.
 
 = 1.2.6 =
 * New: a variation's own image in the Thumbnail column shows a × on hover that removes the image (History keeps it for rollback); with a variation gallery the cell shows its first image faded again.
